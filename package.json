@@ -1,0 +1,6 @@
+{
+  "name": "papermind-ai",
+  "private": true,
+  "scripts": {"dev": "concurrently \"npm:backend\" \"npm:frontend\"", "backend": "npm --prefix backend run dev", "frontend": "npm --prefix frontend run dev"},
+  "devDependencies": {"concurrently": "^9.1.2"}
+}

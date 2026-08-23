@@ -1,0 +1,115 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install dependencies and build frontend",
+			"type": "shell",
+			"command": "npm install; npm --prefix backend install; npm --prefix frontend install; npm --prefix frontend run build",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Verify PaperMind frontend build",
+			"type": "shell",
+			"command": "npm.cmd --prefix frontend run build",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [
+				"$eslint-stylish"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Start PaperMind frontend",
+			"type": "shell",
+			"command": "npm.cmd --prefix frontend run dev",
+			"args": [],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Start PaperMind backend",
+			"type": "shell",
+			"command": "npm.cmd --prefix backend run start",
+			"args": [],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Check backend prerequisites",
+			"type": "shell",
+			"command": "node --check backend/server.js; mongod --version",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Restart PaperMind frontend",
+			"type": "shell",
+			"command": "npm.cmd --prefix frontend run dev",
+			"args": [],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Capture backend startup error",
+			"type": "shell",
+			"command": "npm.cmd --prefix backend run start",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Check Gemini env without exposing key",
+			"type": "shell",
+			"command": "node -e \"require('dotenv').config({path:'backend/.env'}); console.log('GEMINI_API_KEY configured:', Boolean(process.env.GEMINI_API_KEY), 'length:', process.env.GEMINI_API_KEY ? process.env.GEMINI_API_KEY.length : 0); console.log('OPENAI_API_KEY configured:', Boolean(process.env.OPENAI_API_KEY));\"",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Check AI key configuration",
+			"type": "shell",
+			"command": "node -e 'require(\"dotenv\").config({path:\"backend/.env\"}); console.log(\"Gemini configured:\", Boolean(process.env.GEMINI_API_KEY), \"length:\", process.env.GEMINI_API_KEY ? process.env.GEMINI_API_KEY.length : 0); console.log(\"OpenAI configured:\", Boolean(process.env.OPENAI_API_KEY));'",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Inspect AI env safely",
+			"type": "shell",
+			"command": "$line = Get-Content backend/.env | Where-Object { $_ -match '^GEMINI_API_KEY=' }; $value = $line -replace '^GEMINI_API_KEY=', ''; Write-Output ('Gemini configured: ' + [bool]($value.Trim()) + '; length: ' + $value.Trim().Length)",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Validate backend after OpenRouter change",
+			"type": "shell",
+			"command": "node --check backend/server.js; node --check backend/services/aiService.js",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Start PaperMind frontend again",
+			"type": "shell",
+			"command": "npm.cmd --prefix frontend run dev",
+			"args": [],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

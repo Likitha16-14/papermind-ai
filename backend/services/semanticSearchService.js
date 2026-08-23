@@ -1,0 +1,2 @@
+function rank(papers, query){ const terms=query.toLowerCase().split(/\s+/).filter(Boolean); return papers.map(p=>{ const text=[p.title,p.abstract,(p.keywords||[]).join(' ')].join(' ').toLowerCase(); const hits=terms.filter(t=>text.includes(t)).length; return {...p,relevanceScore:Math.round((hits/Math.max(terms.length,1))*100)}; }).sort((a,b)=>b.relevanceScore-a.relevanceScore); }
+module.exports={rank};
