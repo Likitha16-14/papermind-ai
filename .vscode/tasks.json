@@ -110,6 +110,15 @@
 			"isBackground": true,
 			"problemMatcher": [],
 			"group": "build"
+		},
+		{
+			"label": "Validate deployment changes",
+			"type": "shell",
+			"command": "node --check backend/server.js; npm.cmd --prefix frontend run build",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
 		}
 	]
 }
