@@ -119,6 +119,15 @@
 			"isBackground": false,
 			"problemMatcher": [],
 			"group": "build"
+		},
+		{
+			"label": "Validate requested PaperMind changes",
+			"type": "shell",
+			"command": "node --check backend/server.js; node --check backend/services/researchService.js; npm.cmd --prefix frontend run build",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
 		}
 	]
 }
