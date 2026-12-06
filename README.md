@@ -29,3 +29,13 @@ Papers: `GET /api/papers/:id`, `POST /api/papers/save`, `GET /api/papers/saved`,
 AI: `POST /api/ai/chat`.
 
 AI endpoints explicitly label metadata-only fallbacks when no provider key is configured. Search continues if an individual source fails; it never substitutes fake papers.
+
+## Deployment
+The frontend is configured for Vercel in `frontend/`; the backend has a Render Blueprint in `render.yaml`.
+
+1. Create a MongoDB Atlas database and copy its connection string.
+2. In Vercel, import the repository with the root directory set to `frontend` and deploy once to get the site URL.
+3. In Render, create a Blueprint from this repository and provide `MONGODB_URI` and the Vercel site URL when prompted. Render generates `JWT_SECRET`.
+4. Set Vercel's `VITE_API_URL` to `https://<your-render-service>.onrender.com/api` and redeploy the frontend.
+
+Optional AI and academic-source API keys can be added to the Render service environment later. Do not put backend secrets in Vercel variables or commit them to the repository.
