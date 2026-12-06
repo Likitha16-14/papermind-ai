@@ -1,7 +1,7 @@
 require('dotenv').config();
 const express=require('express');const cors=require('cors');const bcrypt=require('bcryptjs');const jwt=require('jsonwebtoken');const mongoose=require('mongoose');
 const User=require('./models/User'),Paper=require('./models/Paper'),History=require('./models/SearchHistory'),Saved=require('./models/SavedPaper');const auth=require('./middleware/auth');const {searchAllSources}=require('./services/researchService');const {rank}=require('./services/semanticSearchService');const {chat}=require('./services/aiService');const {generateSummary}=require('./services/summaryService');const {findGaps}=require('./services/researchGapService');
-const app=express();app.use(cors({origin:process.env.FRONTEND_URL||'http://localhost:5173'}));app.use(express.json({limit:'5mb'}));
+const app=express();const allowedOrigins=new Set([process.env.FRONTEND_URL,'http://localhost:5173','http://localhost:5174'].filter(Boolean));app.use(cors({origin:(origin,callback)=>{if(!origin||allowedOrigins.has(origin))return callback(null,true);callback(new Error('Origin not allowed by CORS'));}}));app.use(express.json({limit:'5mb'}));
 const token=u=>jwt.sign({id:u._id},process.env.JWT_SECRET,{expiresIn:'7d'});const clean=u=>({id:u._id,name:u.name,email:u.email});
 app.get('/',(req,res)=>res.json({service:'PaperMind AI',status:'running',health:'/api/health'}));
 app.get('/api/health',(req,res)=>res.json({ok:true,service:'PaperMind AI'}));
